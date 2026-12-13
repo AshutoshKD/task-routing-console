@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { SCENARIOS, type ContributorResponse, type Scenario, type TaskDetail } from '../../shared/types';
+import { plural } from '../../shared/format';
 import { api } from './api';
 import { PriorityTag, SCENARIO_HELP, StatusBadge, clockTime, expertiseLabel, formatDuration, usePolling } from './ui';
 
@@ -77,7 +78,7 @@ export function TaskDrawer({ taskId, run, onClose }: Props) {
                         .filter((o) => o.hasExpertise)
                         .map((o) => (
                           <option key={o.id} value={o.id}>
-                            {o.name} ({o.openOffers} offers, {o.activeAssignments} assigned)
+                            {o.name} ({plural(o.openOffers, 'offer')}, {o.activeAssignments} assigned)
                           </option>
                         ))}
                     </optgroup>
@@ -86,7 +87,7 @@ export function TaskDrawer({ taskId, run, onClose }: Props) {
                         .filter((o) => !o.hasExpertise)
                         .map((o) => (
                           <option key={o.id} value={o.id}>
-                            {o.name} ({o.openOffers} offers, {o.activeAssignments} assigned)
+                            {o.name} ({plural(o.openOffers, 'offer')}, {o.activeAssignments} assigned)
                           </option>
                         ))}
                     </optgroup>

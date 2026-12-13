@@ -10,6 +10,11 @@ export function formatDuration(ms: number): string {
   return `${hours}h ${String(minutes % 60).padStart(2, '0')}m`;
 }
 
+/** "1 offer", "2 offers". */
+export function plural(n: number, word: string): string {
+  return `${n} ${word}${n === 1 ? '' : 's'}`;
+}
+
 export function expertiseLabel(value: string): string {
   return value.replace(/_/g, ' ');
 }

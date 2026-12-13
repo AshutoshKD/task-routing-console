@@ -30,6 +30,15 @@ After the first working version (all tests green, all 4 use cases working in the
 
 **Fix:** each attempt now returns the speed it was sent with, and the text shows the range for that speed.
 
+## 5. Two small text problems in the UI (low, fixed)
+
+**Found:** I took marked screenshots of every flow and read them one by one. I found two text problems:
+
+- The Assign manually list said "1 offers" for a contributor with one open offer.
+- After the operator chose the assignee, the Routing column still showed the old engine result, for example "Attempt #1: no match" next to the status "Offered".
+
+**Fix:** the list now says "1 offer". Each task now reports who made its active assignment (`assignedBy`: engine or operator). When the operator chose the assignee, the Routing column says "Chosen manually by the operator". The tests check `assignedBy` for the engine path, the manual path, and after a late engine reply.
+
 ## Checked and found correct
 
 - A late reply after a manual assignment, a retry or a cancel changes nothing (tests in `server/test/service.test.ts`).

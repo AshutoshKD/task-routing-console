@@ -15,6 +15,7 @@ describe('routine assignment (U1)', () => {
     const offered = h.service.getTaskDetail(task.id);
     expect(offered.task.status).toBe('offered');
     expect(offered.task.assigneeId).toBe('c-ana'); // rng 0 picks the first eligible contributor
+    expect(offered.task.assignedBy).toBe('engine');
     expect(offered.actions.respond).toEqual(['accept', 'decline', 'fail']);
 
     h.service.respond(offered.activeAssignmentId!, 'accept');
@@ -103,6 +104,7 @@ describe('human intervention while routing is pending (U3)', () => {
     const before = h.service.getTaskDetail(task.id);
     expect(before.task.status).toBe('offered');
     expect(before.task.assigneeId).toBe('c-ben');
+    expect(before.task.assignedBy).toBe('operator');
     expect(before.attempts[0]?.status).toBe('superseded');
 
     h.clock.advance(LATE_REPLY_MS); // the engine now replies with Ana
@@ -110,6 +112,7 @@ describe('human intervention while routing is pending (U3)', () => {
     expect(after.task.status).toBe('offered');
     expect(after.task.assigneeId).toBe('c-ben');
     expect(after.assignments).toHaveLength(1);
+    expect(after.task.assignedBy).toBe('operator'); // the late reply did not replace the operator's choice
     expect(after.attempts[0]?.status).toBe('superseded');
     expect(h.events(task.id).at(-1)).toBe('engine_reply_ignored');
     expect(after.events.at(-1)?.message).toMatch(/attempt #1 .*ignored.*Ana Ruiz/);

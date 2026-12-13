@@ -118,7 +118,9 @@ export function App() {
                     </td>
                     <td className="num">{formatDuration(t.ageMs)}</td>
                     <td className="small">
-                      {t.currentAttempt ? (
+                      {t.assignedBy === 'operator' ? (
+                        <span className="muted">Chosen manually by the operator</span>
+                      ) : t.currentAttempt ? (
                         t.pendingForMs !== null ? (
                           <span className={t.overdue ? 'warn-text' : ''}>
                             Attempt #{t.currentAttempt.number} pending {formatDuration(t.pendingForMs)}

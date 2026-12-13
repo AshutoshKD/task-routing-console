@@ -61,6 +61,8 @@ export interface TaskView {
   pendingForMs: number | null;
   /** Derived: a pending attempt older than the overdue threshold. Never stored. */
   overdue: boolean;
+  /** Who made the active (offered or accepted) assignment, or null when there is none. */
+  assignedBy: 'engine' | 'operator' | null;
 }
 
 export interface AssignmentView {

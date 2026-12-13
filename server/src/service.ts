@@ -598,6 +598,7 @@ export class RoutingService {
       currentAttempt: attempt ? this.attemptView(attempt) : null,
       pendingForMs,
       overdue,
+      assignedBy: this.activeAssignment(row.id)?.source ?? null,
     };
   }
 }
